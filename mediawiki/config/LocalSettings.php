@@ -965,8 +965,6 @@ $wgParserMigrationEnableReportVisualBugOnlyLoggedIn = false;
  *
  * @see https://github.com/wikimedia/mediawiki-extensions-RelatedArticles
  */
-// Enable RelatedArticle for Citizen
-$wgRelatedArticlesFooterAllowedSkins = ["citizen"];
 // Needed because we changed script path for Short URL
 $wgRelatedArticlesUseCirrusSearchApiUrl = "/api.php";
 // wikidata is supplied by Extension:ShortDescription
@@ -1189,11 +1187,8 @@ $wgVisualEditorEditCheck = true;
 // @see https://www.mediawiki.org/wiki/2017_wikitext_editor
 $wgVisualEditorEnableWikitext = true;
 $wgVisualEditorUseSingleEditTab = true;
-$wgDefaultUserOptions["visualeditor-enable"] = 1;
 // Default to new source editor
 $wgDefaultUserOptions["visualeditor-newwikitext"] = 1;
-// It is enabled by default, no need to add it to preferences
-$wgHiddenPrefs[] = "visualeditor-enable";
 
 /**
  * Extension:WikiEditor
