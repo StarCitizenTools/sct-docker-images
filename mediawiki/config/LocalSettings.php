@@ -1203,7 +1203,6 @@ $wgWikiEditorRealtimePreview = true;
  * @see https://github.com/wikimedia/mediawiki-extensions-WikiSEO
  */
 $wgTwitterSiteHandle = "ToolsWiki";
-$wgWikiSeoDefaultLanguage = "en-us";
 // Disable wgLogo as fallback image in embed
 $wgWikiSeoDisableLogoFallbackImage = true;
 // Use TextExtracts description
