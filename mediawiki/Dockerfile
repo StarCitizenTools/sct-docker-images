@@ -6,7 +6,7 @@ ARG MEDIAWIKI_COMMIT_HASH=''
 # Base stage
 # Named stages rather than inline COPY --from images: Dependabot only reads FROM.
 FROM composer:2.11.3@sha256:4e5f671c4a5784b422c20fcb993a38da96529438889dbce40be27c452d18dd6d AS composer
-FROM mlocati/php-extension-installer:2.13.2@sha256:4fd45396c16685266d32bf147a24ecd5e81029d3820295895bf4a90131190ac9 AS php-extension-installer
+FROM mlocati/php-extension-installer:2.13.3@sha256:edda5f9d936fba9b495bdc96ecd19cc8fda7c2574f85db4574795644ae57b456 AS php-extension-installer
 
 FROM php:8.5.13-fpm@sha256:eaa1aba4e2842325be88dadda73afebf0dfb3f594fcfcc80c1a93335fa88d4e6 AS base
 
