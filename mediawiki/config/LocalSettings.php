@@ -9,7 +9,7 @@
  *
  * MediaWiki configuration setting for Star Citizen Wiki
  *
- * MediaWiki branch: REL1_46
+ * MediaWiki branch: REL1_47
  * When updating major MediaWiki version, please update the branch text above
  * in this document, it will update the documentation links to the right version.
  *
@@ -66,7 +66,7 @@ require_once __DIR__ . "/settings/Logging.php";
 /**
  * MediaWiki core main config
  *
- * @see https://github.com/wikimedia/mediawiki/blob/REL1_46/includes/MainConfigSchema.php Definitions
+ * @see https://github.com/wikimedia/mediawiki/blob/REL1_47/includes/MainConfigSchema.php Definitions
  * @see https://www.mediawiki.org/wiki/Manual:Configuration_settings Documentation
  */
 
@@ -395,8 +395,6 @@ $wgAllowTitlesInSVG = true;
  * The steps interleave 40*2^n and 60*2^n, so the 2x srcset of a step is also a step.
  */
 $wgThumbnailSteps = [40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560];
-// Apply the steps to every file; MW 1.47 removes this setting
-$wgThumbnailStepsRatio = 1;
 
 // Everyone gets the default thumb and file page image size
 $wgHiddenPrefs[] = "thumbsize";
@@ -879,6 +877,14 @@ $wgEmbedVideoUseEmbedStyleForLocalVideos = false;
 $wgMediaViewerExcludedImageSelectors = [
     "a.mw-file-description[href$=\":Placeholderv2.png\"]", // Placeholder image that is used all over the place
 ];
+// Download sizes must be values in $wgThumbnailSteps, otherwise MediaViewer
+// throws a ConfigException. The defaults (500, 3840) are not steps here.
+$wgMediaViewerDownloadSizes = [
+    "small" => 480,
+    "medium" => 1280,
+    "large" => 1920,
+    "xl" => 2560,
+];
 
 /**
  * Extension:MultiPurge
@@ -937,18 +943,13 @@ $wgParsoidSettings = [
     "useSelser" => true,
     "linting" => true,
 ];
-/*
-// This belongs to VE but this is more relevant here
-$wgVisualEditorParsoidAutoConfig = false;
-$wgVirtualRestConfig['modules']['parsoid'] = [
-	// URL to the Parsoid instance - use port 8142 if you use the Debian package - the parameter 'URL' was first used but is now deprecated (string)
-	'url' => 'https://starcitizen.tools/rest.php',
-	// Parsoid "domain" (string, optional) - MediaWiki >= 1.26
-	'domain' => 'starcitizen.tools',
-	'restbaseCompat' => false,
-	'timeout' => 30,
-];
-*/
+// Render pages and links updates with the legacy parser; Parsoid is the core
+// default, but TabberNeue doesn't render correctly under it yet (T432547).
+// Parsoid still serves VisualEditor, DiscussionTools and Linter.
+$wgUseParsoidParser = false;
+// Keep Parsoid output (talk pages, ?useparsoid=1) in its own parser cache, as
+// it was before core made the split optional. Recommended with ParserMigration.
+$wgSplitParsoidParserCache = true;
 
 /**
  * Extension:ParserMigration

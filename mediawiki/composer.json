@@ -1,45 +1,44 @@
 {
         "require": {
-                "mediawiki/advanced-search": "1.46.0",
-                "mediawiki/babel": "2026.02",
-                "mediawiki/cirrus-search": "1.46.0",
-                "mediawiki/cldr": "2026.02",
-                "mediawiki/code-mirror": "1.46.0",
-                "mediawiki/commons-metadata": "1.46.0",
-                "mediawiki/cookie-warning": "1.46.0",
-                "mediawiki/disambiguator": "1.46.0",
-                "mediawiki/discord": "1.46.0",
-                "mediawiki/dismissablesitenotice": "1.46.0",
-                "chariz/details": "1.46.0",
-                "mediawiki/elastica": "1.46.0",
-                "mediawiki/json-config": "1.46.0",
-                "mediawiki/loops": "1.46.0",
-                "mediawiki/mediasearch": "1.46.0",
-                "mediawiki/parsermigration": "1.46.0",
-                "mediawiki/popups": "1.46.0",
-                "mediawiki/related-articles": "1.46.0",
-                "mediawiki/revisionslider": "1.46.0",
-                "mediawiki/sandbox-link": "1.46.0",
-                "mediawiki/template-sandbox": "1.46.0",
+                "mediawiki/advanced-search": "1.47.0",
+                "mediawiki/babel": "2026.09",
+                "mediawiki/cirrus-search": "1.47.0",
+                "mediawiki/cldr": "2026.09",
+                "mediawiki/commons-metadata": "1.47.0",
+                "mediawiki/cookie-warning": "1.47.0",
+                "mediawiki/disambiguator": "1.47.0",
+                "mediawiki/discord": "1.47.0",
+                "mediawiki/dismissablesitenotice": "1.47.0",
+                "chariz/details": "1.47.0",
+                "mediawiki/elastica": "1.47.0",
+                "mediawiki/json-config": "1.47.0",
+                "mediawiki/loops": "1.47.0",
+                "mediawiki/mediasearch": "1.47.0",
+                "mediawiki/parsermigration": "1.47.0",
+                "mediawiki/popups": "1.47.0",
+                "mediawiki/related-articles": "1.47.0",
+                "mediawiki/revisionslider": "1.47.0",
+                "mediawiki/sandbox-link": "1.47.0",
+                "mediawiki/template-sandbox": "1.47.0",
                 "octfx/template-styles-extender": "dev-master",
-                "mediawiki/twocolconflict": "1.46.0",
-                "mediawiki/upload-wizard": "1.46.0",
-                "mediawiki/universal-language-selector": "2026.02",
-                "mediawiki/variables": "1.46.0",
-                "mediawiki/webauthn": "1.46.0",
+                "mediawiki/twocolconflict": "1.47.0",
+                "mediawiki/upload-wizard": "1.47.0",
+                "mediawiki/universal-language-selector": "2026.09",
+                "mediawiki/variables": "1.47.0",
+                "mediawiki/webauthn": "1.47.0",
                 "octfx/wiki-seo": "dev-master",
                 "octfx/multipurge": "dev-master",
                 "starcitizenwiki/embedvideo": "dev-master",
                 "edwardspec/mediawiki-aws-s3": "dev-master",
                 "starcitizentools/ag-grid": "dev-main",
                 "starcitizentools/apiunto": "dev-main",
-                "starcitizentools/bucket": "1.46.0",
+                "starcitizentools/bucket": "1.47.0",
                 "starcitizentools/citizen-skin": "dev-main",
                 "starcitizentools/floating-ui": "dev-main",
                 "starcitizentools/short-description": "dev-main",
                 "starcitizentools/tabber-neue": "dev-main",
                 "starcitizentools/thumbro": "dev-main",
-                "weirdgloop/searchdigest": "1.46.0"
+                "weirdgloop/searchdigest": "1.47.0"
         },
         "config": {
                 "preferred-install": {
@@ -67,15 +66,15 @@
                         "package": {
                                 "name": "mediawiki/dismissablesitenotice",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-DismissableSiteNotice/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-DismissableSiteNotice/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-DismissableSiteNotice.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 },
                                 "extra": {
                                     "installer-name": "DismissableSiteNotice"
@@ -87,15 +86,15 @@
                         "package": {
                                 "name": "mediawiki/loops",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Loops/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Loops/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-Loops.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -104,15 +103,15 @@
                         "package": {
                                 "name": "mediawiki/revisionslider",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-RevisionSlider/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-RevisionSlider/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-RevisionSlider.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 },
                                 "extra": {
                                     "installer-name": "RevisionSlider"
@@ -124,7 +123,7 @@
                         "package": {
                                 "name": "mediawiki/variables",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-Variables/archive/master.zip",
                                         "type": "zip"
@@ -141,7 +140,7 @@
                         "package": {
                                 "name": "chariz/details",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
                                         "url": "https://github.com/chariz/mediawiki-extensions-Details/archive/main.zip",
                                         "type": "zip"
@@ -156,34 +155,17 @@
                 {
                         "type": "package",
                         "package": {
-                                "name": "mediawiki/code-mirror",
-                                "type": "mediawiki-extension",
-                                "version": "1.46.0",
-                                "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CodeMirror/archive/REL1_46.zip",
-                                        "type": "zip"
-                                },
-                                "source": {
-                                        "type": "git",
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CodeMirror.git",
-                                        "reference": "REL1_46"
-                                }
-                        }
-                },
-                {
-                        "type": "package",
-                        "package": {
                                 "name": "mediawiki/commons-metadata",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CommonsMetadata/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CommonsMetadata/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-CommonsMetadata.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -192,15 +174,15 @@
                         "package": {
                                 "name": "mediawiki/template-sandbox",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-TemplateSandbox/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-TemplateSandbox/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-TemplateSandbox.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -209,15 +191,15 @@
                         "package": {
                                 "name": "mediawiki/advanced-search",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-AdvancedSearch/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-AdvancedSearch/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-AdvancedSearch.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -226,15 +208,15 @@
                         "package": {
                                 "name": "mediawiki/cirrus-search",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CirrusSearch/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CirrusSearch/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-CirrusSearch.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -243,15 +225,15 @@
                         "package": {
                                 "name": "mediawiki/cookie-warning",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CookieWarning/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-CookieWarning/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-CookieWarning.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -260,7 +242,7 @@
                         "package": {
                                 "name": "mediawiki/discord",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
                                         "url": "https://github.com/jayktaylor/mw-discord/archive/main.zip",
                                         "type": "zip"
@@ -277,15 +259,15 @@
                         "package": {
                                 "name": "mediawiki/disambiguator",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Disambiguator/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Disambiguator/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-Disambiguator.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -294,15 +276,15 @@
                         "package": {
                                 "name": "mediawiki/elastica",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Elastica/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Elastica/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-Elastica.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -311,15 +293,15 @@
                         "package": {
                                 "name": "mediawiki/json-config",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-JsonConfig/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-JsonConfig/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-JsonConfig.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -328,15 +310,15 @@
                         "package": {
                                 "name": "mediawiki/mediasearch",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-MediaSearch/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-MediaSearch/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-MediaSearch.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 },
                                 "extra": {
                                     "installer-name": "MediaSearch"
@@ -348,15 +330,15 @@
                         "package": {
                                 "name": "mediawiki/parsermigration",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-ParserMigration/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-ParserMigration/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-ParserMigration.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 },
                                 "extra": {
                                     "installer-name": "ParserMigration"
@@ -368,15 +350,15 @@
                         "package": {
                                 "name": "mediawiki/popups",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Popups/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-Popups/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-Popups.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -385,15 +367,15 @@
                         "package": {
                                 "name": "mediawiki/related-articles",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-RelatedArticles/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-RelatedArticles/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-RelatedArticles.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -402,15 +384,15 @@
                         "package": {
                                 "name": "mediawiki/sandbox-link",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-SandboxLink/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-SandboxLink/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-SandboxLink.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -419,15 +401,15 @@
                         "package": {
                                 "name": "mediawiki/twocolconflict",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-TwoColConflict/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-TwoColConflict/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-TwoColConflict.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 },
                                 "extra": {
                                     "installer-name": "TwoColConflict"
@@ -439,15 +421,15 @@
                         "package": {
                                 "name": "mediawiki/upload-wizard",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-UploadWizard/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-UploadWizard/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-UploadWizard.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 }
                         }
                 },
@@ -456,15 +438,15 @@
                         "package": {
                                 "name": "mediawiki/webauthn",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-WebAuthn/archive/REL1_46.zip",
+                                        "url": "https://github.com/wikimedia/mediawiki-extensions-WebAuthn/archive/REL1_47.zip",
                                         "type": "zip"
                                 },
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-WebAuthn.git",
-                                        "reference": "REL1_46"
+                                        "reference": "REL1_47"
                                 },
                                 "extra": {
                                     "installer-name": "WebAuthn"
@@ -476,7 +458,7 @@
                         "package": {
                                 "name": "weirdgloop/searchdigest",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "dist": {
                                         "url": "https://github.com/weirdgloop/mediawiki-extensions-SearchDigest/archive/main.zip",
                                         "type": "zip"
@@ -496,7 +478,7 @@
                         "package": {
                                 "name": "starcitizentools/bucket",
                                 "type": "mediawiki-extension",
-                                "version": "1.46.0",
+                                "version": "1.47.0",
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/StarCitizenTools/mediawiki-extensions-Bucket.git",
