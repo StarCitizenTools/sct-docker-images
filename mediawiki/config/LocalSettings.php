@@ -387,6 +387,9 @@ $wgUseImageMagick = true;
 
 // SVG Support
 $wgFileExtensions[] = "svg";
+// Serve every SVG to the browser as-is. Core only does this below 50 KiB by
+// default and rasterizes larger files to PNG, which needs an SVG converter.
+$wgSVGNativeRenderingSizeLimit = false;
 
 /**
  * Standardize thumbnail sizes
