@@ -631,15 +631,6 @@ wfLoadSkin("Citizen");
 $wgDefaultSkin = "citizen";
 
 /**
- * Extension:AbuseFilter
- *
- * @see https://github.com/wikimedia/mediawiki-extensions-AbuseFilter
- */
-// Syntax highlight the filter editor on Special:AbuseFilter. Without this the
-// editor falls back to a plain textarea now that CodeEditor is gone
-$wgAbuseFilterUseCodeMirror = true;
-
-/**
  * Extension:AdvancedSearch
  *
  * @see https://github.com/wikimedia/mediawiki-extensions-AdvancedSearch
@@ -748,21 +739,6 @@ $wgCirrusSearchCompletionSuggesterSubphrases = [
     "type" => "anywords",
     "limit" => 5,
 ];
-
-/**
- * Extension:CodeMirror
- *
- * @see https://github.com/wikimedia/mediawiki-extensions-CodeMirror
- */
-// Enable syntax highlight in editor by default
-$wgDefaultUserOptions["usecodemirror"] = 1;
-// CodeMirror only opts into wikitext out of the box, so enable the content
-// models that Extension:CodeEditor used to handle
-$wgCodeMirrorEnabledModes["javascript"] = true;
-$wgCodeMirrorEnabledModes["json"] = true;
-$wgCodeMirrorEnabledModes["css"] = true;
-$wgCodeMirrorEnabledModes["lua"] = true;
-$wgCodeMirrorEnabledModes["vue"] = true;
 
 /**
  * Extension:CommonsMetadata
@@ -987,7 +963,6 @@ $wgScribuntoDefaultEngine = "luasandbox";
 $wgScribuntoEngineConf["luasandbox"]["shareInvocationEnv"] = true;
 $wgScribuntoEngineConf["luasandbox"]["memoryLimit"] = 50 * 1024 * 1024; // 50 MB
 $wgScribuntoEngineConf["luasandbox"]["cpuLimit"] = 10; // Seconds
-$wgScribuntoUseCodeMirror = true;
 $wgScribuntoGatherFunctionStats = true;
 
 /**
@@ -1036,7 +1011,6 @@ $wgTemplateStylesNamespaces = [
     NS_TEMPLATE => true,
     NS_MODULE => true,
 ];
-$wgTemplateStylesUseCodeMirror = true;
 
 /**
  * Extension:TemplateStylesExtender
