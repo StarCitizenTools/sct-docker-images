@@ -387,7 +387,6 @@ $wgUseImageMagick = true;
 
 // SVG Support
 $wgFileExtensions[] = "svg";
-$wgAllowTitlesInSVG = true;
 
 /**
  * Standardize thumbnail sizes
