@@ -224,7 +224,7 @@ Disallow: /*?*&title=Template:
 Disallow: /*?*&title=Template%3A
 Disallow: /User:
 Disallow: /User%3A
-Disallow: /User:
+Disallow: /user:
 Disallow: /*?title=User:
 Disallow: /*?title=User%3A
 Disallow: /*?*&title=User:
