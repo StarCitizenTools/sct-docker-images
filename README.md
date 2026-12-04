@@ -30,7 +30,7 @@ it, and `.github/dependabot.yml` opens weekly grouped PRs to bump them:
   appears when Weird Gloop pushes. Clone with `--recurse-submodules`.
 - MediaWiki core deliberately tracks the head of `MEDIAWIKI_BRANCH`
   (`mediawiki/Dockerfile`). Every build looks up the branch's head commit,
-  prints it in the build log (`MediaWiki REL1_46: <sha>`) and clones again
+  prints it in the build log (`MediaWiki REL1_47: <sha>`) and clones again
   only if it has moved. Set `MEDIAWIKI_COMMIT_HASH` to freeze it.
 
 ## Local patches

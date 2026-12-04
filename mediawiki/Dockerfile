@@ -1,6 +1,6 @@
 # MediaWiki version
 # Core tracks the head of MEDIAWIKI_BRANCH; set MEDIAWIKI_COMMIT_HASH to freeze it.
-ARG MEDIAWIKI_BRANCH='REL1_46'
+ARG MEDIAWIKI_BRANCH='REL1_47'
 ARG MEDIAWIKI_COMMIT_HASH=''
 
 # Base stage
