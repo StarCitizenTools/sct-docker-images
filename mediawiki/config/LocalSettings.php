@@ -175,6 +175,9 @@ $wgDBTableOptions = "ENGINE=InnoDB, DEFAULT CHARSET=utf8";
 // to make your wiki go slightly faster. The directory should not
 // be publically accessible from the web.
 $wgCacheDirectory = "$IP/cache";
+// PHP arrays that opcache keeps in shared memory, instead of CDB files read on
+// every request
+$wgLocalisationCacheConf["store"] = "array";
 
 // Define redis
 $wgObjectCaches["valkey"] = [
