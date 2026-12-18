@@ -8,7 +8,7 @@ ARG MEDIAWIKI_COMMIT_HASH=''
 FROM composer:2.11.4@sha256:872f2298b722b665f5f3e6d8589d77fdc37f509da946e6835e59d08b86d0f9d6 AS composer
 FROM ghcr.io/mlocati/install-php-extensions:0.12.1@sha256:79562e25a7ee275cbd6f9f6e67ac7402a922613d62eeb042fddfb8bef40a1646 AS php-extension-installer
 
-FROM php:8.5.14-fpm@sha256:57107637447765c183f75bf4e1841f33439e9fb4c10329cbc3b740f2c9971500 AS base
+FROM php:8.5.14-fpm@sha256:35085904729fc0bf800edc2269e1db176ce268eb4eb22e5c7b49795fbcc6bd0c AS base
 
 ARG UPDATE_PHP_EXTENSIONS=false
 
