@@ -43,7 +43,7 @@ updates:
       # Docker Official Images, built by Docker from a reviewed manifest. Their
       # new versions and same-tag rebuilds are how php, nginx and Debian
       # security fixes reach us, and the cooldown holds back both. Only
-      # mlocati/php-extension-installer, which is third-party, still waits.
+      # mlocati/install-php-extensions, which is third-party, still waits.
       # Merging here only builds images; nothing reaches production until the
       # sct-k8-config bump PR is merged.
       exclude:
