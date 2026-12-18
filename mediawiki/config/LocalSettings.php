@@ -745,6 +745,14 @@ $wgCirrusSearchCompletionSuggesterSubphrases = [
     "type" => "anywords",
     "limit" => 5,
 ];
+// insource:/regex/ only runs through the opensearch-extra plugin. "build" adds
+// the trigram field it searches, so turning this on needs a reindex.
+$wgCirrusSearchWikimediaExtraPlugin = [
+    "regex" => ["build", "use"],
+];
+// The defaults (120s, 240s) let one regex query keep OpenSearch busy for minutes
+$wgCirrusSearchSearchShardTimeout["regex"] = "15s";
+$wgCirrusSearchClientSideSearchTimeout["regex"] = 50;
 
 /**
  * Extension:CommonsMetadata
