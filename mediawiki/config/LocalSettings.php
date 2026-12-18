@@ -378,6 +378,9 @@ $wgNativeImageLazyLoading = true;
 // Enable image uploads
 // Make sure the 'images' directory is writable
 $wgEnableUploads = true;
+// Special:Upload sends large files in pieces, so it isn't held to the 64M
+// PHP/nginx request limit, only to $wgMaxUploadSize
+$wgEnableChunkedUploads = true;
 $wgIgnoreImageErrors = true;
 $wgMaxImageArea = 6.4e7;
 $wgUseImageMagick = true;
@@ -438,6 +441,7 @@ $wgAllowUserCss = true;
 // in search results should force redirection to that page.
 $wgSearchMatchRedirectPreference = true;
 $wgEnableEditRecovery = true;
+$wgEnableWatchlistLabels = true;
 
 /**
  * Namespace settings
@@ -815,13 +819,6 @@ $wgDiscordUseEmojis = true;
 $wgDisambiguatorNotifications = true;
 
 /**
- * Extension:DiscussionTools
- *
- * @see https://github.com/wikimedia/mediawiki-extensions-DiscussionTools
- */
-$wgDiscussionTools_visualenhancements = "available";
-
-/**
  * Extension:DismissableSiteNotice
  *
  * @see https://github.com/wikimedia/mediawiki-extensions-DismissableSiteNotice
@@ -952,8 +949,6 @@ $wgParserMigrationEnableReportVisualBugOnlyLoggedIn = false;
  *
  * @see https://github.com/wikimedia/mediawiki-extensions-RelatedArticles
  */
-// Needed because we changed script path for Short URL
-$wgRelatedArticlesUseCirrusSearchApiUrl = "/api.php";
 // wikidata is supplied by Extension:ShortDescription
 $wgRelatedArticlesDescriptionSource = "wikidata";
 $wgRelatedArticlesUseCirrusSearch = true;
@@ -1349,9 +1344,18 @@ $wgGroupPermissions["sysop"]["userrights"] = true;
 $wgGroupPermissions["sysop"]["siteadmin"] = true;
 $wgGroupPermissions["sysop"]["checkuser"] = true;
 $wgGroupPermissions["sysop"]["checkuser-log"] = true;
+// Same temporary account IP rights as the checkuser group
+$wgGroupPermissions["sysop"]["checkuser-temporary-account-no-preference"] = true;
+$wgGroupPermissions["sysop"]["checkuser-temporary-account-auto-reveal"] = true;
+$wgGroupPermissions["sysop"]["checkuser-temporary-account-log"] = true;
 $wgGroupPermissions["sysop"]["renameuser"] = true;
 // To grant sysops permissions to edit interwiki data
 $wgGroupPermissions["sysop"]["interwiki"] = true;
+
+// Covers User: pages and their subpages; User talk stays open to everyone
+$wgRestrictUserPageEditing = true;
+$wgGroupPermissions["sysop"]["editalluserpages"] = true;
+$wgGroupPermissions["bot"]["editalluserpages"] = true;
 
 // Members without 2FA keep the group but lose its rights until they set up 2FA
 $wgRestrictedGroups = array_fill_keys(
