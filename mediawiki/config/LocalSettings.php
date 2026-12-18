@@ -885,6 +885,15 @@ $wgMultiPurgeRunInQueue = true;
 $wgMultiPurgeWarmParserCacheOnRefreshLinks = true;
 
 /**
+ * Extension:OATHAuth
+ *
+ * @see https://www.mediawiki.org/wiki/Extension:OATHAuth
+ */
+$wgOATHPasswordlessLogin = true;
+// "oath.has_2fa" is APCOND_OATH_HAS2FA, which OATHAuth defines after LocalSettings runs
+$wgUserRequirementsPrivateConditions[] = "oath.has_2fa";
+
+/**
  * Extension:OAuth
  *
  * @see https://github.com/wikimedia/mediawiki-extensions-OAuth
@@ -1344,6 +1353,20 @@ $wgGroupPermissions["sysop"]["checkuser-log"] = true;
 $wgGroupPermissions["sysop"]["renameuser"] = true;
 // To grant sysops permissions to edit interwiki data
 $wgGroupPermissions["sysop"]["interwiki"] = true;
+
+// Members without 2FA keep the group but lose its rights until they set up 2FA
+$wgRestrictedGroups = array_fill_keys(
+    [
+        "Editor",
+        "sysop",
+        "bureaucrat",
+        "interface-admin",
+        "suppress",
+        "checkuser",
+        "temporary-account-viewer",
+    ],
+    ["memberConditions" => ["oath.has_2fa"]]
+);
 
 // Make these permissions grantable for Bot Passwords and OAuth
 $wgGrantPermissions["editpage"]["verified-edit"] = true;
