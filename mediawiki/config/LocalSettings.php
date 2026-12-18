@@ -378,6 +378,9 @@ $wgNativeImageLazyLoading = true;
 // Enable image uploads
 // Make sure the 'images' directory is writable
 $wgEnableUploads = true;
+// Special:Upload sends large files in pieces, so it isn't held to the 64M
+// PHP/nginx request limit, only to $wgMaxUploadSize
+$wgEnableChunkedUploads = true;
 $wgIgnoreImageErrors = true;
 $wgMaxImageArea = 6.4e7;
 $wgUseImageMagick = true;
@@ -438,6 +441,7 @@ $wgAllowUserCss = true;
 // in search results should force redirection to that page.
 $wgSearchMatchRedirectPreference = true;
 $wgEnableEditRecovery = true;
+$wgEnableWatchlistLabels = true;
 
 /**
  * Namespace settings
@@ -1352,6 +1356,11 @@ $wgGroupPermissions["sysop"]["checkuser-log"] = true;
 $wgGroupPermissions["sysop"]["renameuser"] = true;
 // To grant sysops permissions to edit interwiki data
 $wgGroupPermissions["sysop"]["interwiki"] = true;
+
+// Covers User: pages and their subpages; User talk stays open to everyone
+$wgRestrictUserPageEditing = true;
+$wgGroupPermissions["sysop"]["editalluserpages"] = true;
+$wgGroupPermissions["bot"]["editalluserpages"] = true;
 
 // Members without 2FA keep the group but lose its rights until they set up 2FA
 $wgRestrictedGroups = array_fill_keys(
