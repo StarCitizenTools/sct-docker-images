@@ -110,18 +110,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 		openssh-client \
 		# Applies patches/
 		patch \
-		# Required to build Pygments
-		python3 \
-		python3-venv \
 	;
-
-# Pygments
-# Required for Extension:SyntaxHighlight
-# This is compiled from source because both the bundled and Debian packages are too old
-RUN --mount=type=cache,target=/root/.cache/pip \
-	set -eux; \
-	python3 -m venv /opt/venv; \
-	/opt/venv/bin/pip install Pygments
 
 # MediaWiki
 # Ownership is set on copy rather than by a separate chown -R pass, which
@@ -250,14 +239,10 @@ RUN install -d -o www-data -g www-data /var/www/mediawiki
 
 WORKDIR /var/www/mediawiki
 
-# Copy built application files and python packages from the builder stage
+# Copy built application files from the builder stage
 # Ownership is set on copy rather than by a separate chown -R pass, which
 # has to walk all ~77k files and adds up to a minute per stage.
 COPY --from=builder --chown=www-data:www-data /var/www/mediawiki /var/www/mediawiki
-COPY --from=builder /opt/venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
-# Create a symlink to ensure MediaWiki finds pygmentize
-RUN ln -s /opt/venv/bin/pygmentize /usr/local/bin/pygmentize
 
 # Copy PHP configs. After the tree, so changing one doesn't rebuild the tree's
 # layer and make every node pull it again.

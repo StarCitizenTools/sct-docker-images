@@ -727,6 +727,8 @@ $wgRateLimits["bucketapi"] = [
  */
 // Always give a comment on why checkuser is used
 $wgCheckUserForceSummary = true;
+// Only adds the opt-in preference; the card stays off until a user turns it on
+$wgCheckUserUserInfoCardFeatureVisible = true;
 
 /**
  * Extension:CirrusSearch
@@ -970,14 +972,6 @@ $wgScribuntoEngineConf["luasandbox"]["shareInvocationEnv"] = true;
 $wgScribuntoEngineConf["luasandbox"]["memoryLimit"] = 50 * 1024 * 1024; // 50 MB
 $wgScribuntoEngineConf["luasandbox"]["cpuLimit"] = 10; // Seconds
 $wgScribuntoGatherFunctionStats = true;
-
-/**
- * Extension:SyntaxHighlight
- *
- * @see https://github.com/wikimedia/mediawiki-extensions-SyntaxHighlight_GeSHi
- */
-// Use more updated Pygmentize from system instead of bundled one
-$wgPygmentizePath = "/usr/local/bin/pygmentize";
 
 /**
  * Extension:TemplateSandbox
