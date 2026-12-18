@@ -620,7 +620,6 @@ wfLoadExtensions([
     "UploadWizard",
     "Variables",
     "VisualEditor",
-    "WebAuthn",
     "WikiEditor",
     "WikiSEO",
 ]);
