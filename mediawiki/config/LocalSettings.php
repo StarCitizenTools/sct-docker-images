@@ -444,6 +444,7 @@ $wgAllowUserCss = true;
 // in search results should force redirection to that page.
 $wgSearchMatchRedirectPreference = true;
 $wgEnableEditRecovery = true;
+$wgDefaultUserOptions["editrecovery"] = 1;
 $wgEnableWatchlistLabels = true;
 
 /**
