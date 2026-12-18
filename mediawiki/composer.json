@@ -25,7 +25,6 @@
                 "mediawiki/upload-wizard": "1.47.0",
                 "mediawiki/universal-language-selector": "2026.09",
                 "mediawiki/variables": "1.47.0",
-                "mediawiki/webauthn": "1.47.0",
                 "octfx/wiki-seo": "dev-master",
                 "octfx/multipurge": "dev-master",
                 "starcitizenwiki/embedvideo": "dev-master",
@@ -430,26 +429,6 @@
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-UploadWizard.git",
                                         "reference": "REL1_47"
-                                }
-                        }
-                },
-                {
-                        "type": "package",
-                        "package": {
-                                "name": "mediawiki/webauthn",
-                                "type": "mediawiki-extension",
-                                "version": "1.47.0",
-                                "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-WebAuthn/archive/REL1_47.zip",
-                                        "type": "zip"
-                                },
-                                "source": {
-                                        "type": "git",
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-WebAuthn.git",
-                                        "reference": "REL1_47"
-                                },
-                                "extra": {
-                                    "installer-name": "WebAuthn"
                                 }
                         }
                 },
