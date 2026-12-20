@@ -11,7 +11,6 @@
                 "mediawiki/dismissablesitenotice": "1.47.0",
                 "chariz/details": "1.47.0",
                 "mediawiki/elastica": "1.47.0",
-                "mediawiki/json-config": "1.47.0",
                 "mediawiki/loops": "1.47.0",
                 "mediawiki/mediasearch": "1.47.0",
                 "mediawiki/parsermigration": "1.47.0",
@@ -283,23 +282,6 @@
                                 "source": {
                                         "type": "git",
                                         "url": "https://github.com/wikimedia/mediawiki-extensions-Elastica.git",
-                                        "reference": "REL1_47"
-                                }
-                        }
-                },
-                {
-                        "type": "package",
-                        "package": {
-                                "name": "mediawiki/json-config",
-                                "type": "mediawiki-extension",
-                                "version": "1.47.0",
-                                "dist": {
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-JsonConfig/archive/REL1_47.zip",
-                                        "type": "zip"
-                                },
-                                "source": {
-                                        "type": "git",
-                                        "url": "https://github.com/wikimedia/mediawiki-extensions-JsonConfig.git",
                                         "reference": "REL1_47"
                                 }
                         }

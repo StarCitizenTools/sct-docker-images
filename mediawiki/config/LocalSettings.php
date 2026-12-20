@@ -593,7 +593,6 @@ wfLoadExtensions([
     "FloatingUI",
     "Gadgets",
     "InputBox",
-    "JsonConfig",
     "Linter",
     "LoginNotify",
     "Loops",
