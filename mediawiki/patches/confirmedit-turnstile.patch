@@ -1,0 +1,425 @@
+ConfirmEdit: make Turnstile work with a CSP and in every editor
+
+Turnstile only covered the source editor and VisualEditor. This change:
+
+- allows the widget's iframe in the CSP of pages that show it;
+- adds Turnstile to CaptchaWidget, so DiscussionTools replies can use it;
+- moves VisualEditor to CaptchaWidget too, which stops it resubmitting forever
+  when a token is refused and shows an error when the script can't load;
+- accepts "Turnstile" as well as the full class name in $wgCaptchaClass.
+
+Upstream: not submitted yet.
+Drop:     when a ConfirmEdit release has these fixes.
+
+diff --git a/extensions/ConfirmEdit/Turnstile/extension.json b/extensions/ConfirmEdit/Turnstile/extension.json
+index b915fafb..d160aefd 100644
+--- a/extensions/ConfirmEdit/Turnstile/extension.json
++++ b/extensions/ConfirmEdit/Turnstile/extension.json
+@@ -25,18 +25,6 @@
+ 			"value": false
+ 		}
+ 	},
+-	"ResourceFileModulePaths": {
+-		"localBasePath": "../resources",
+-		"remoteExtPath": "ConfirmEdit/resources"
+-	},
+-	"ResourceModules": {
+-		"ext.confirmEdit.turnstile.visualEditor": {
+-			"dependencies": [
+-				"web2017-polyfills"
+-			],
+-			"scripts": "ve-confirmedit-turnstile/ve.init.mw.TurnstileSaveErrorHandler.js"
+-		}
+-	},
+ 	"HookHandlers": {
+ 		"TurnstileHooks": {
+ 			"class": "MediaWiki\\Extension\\ConfirmEdit\\Turnstile\\Hooks"
+@@ -45,12 +33,5 @@
+ 	"Hooks": {
+ 		"ResourceLoaderGetConfigVars": "TurnstileHooks"
+ 	},
+-	"attributes": {
+-		"VisualEditor": {
+-			"PluginModules": [
+-				"ext.confirmEdit.turnstile.visualEditor"
+-			]
+-		}
+-	},
+ 	"manifest_version": 2
+ }
+diff --git a/extensions/ConfirmEdit/Turnstile/i18n/en.json b/extensions/ConfirmEdit/Turnstile/i18n/en.json
+index 09fc8604..9bb4c5ab 100644
+--- a/extensions/ConfirmEdit/Turnstile/i18n/en.json
++++ b/extensions/ConfirmEdit/Turnstile/i18n/en.json
+@@ -10,5 +10,6 @@
+ 	"turnstile-createaccount": "To protect the wiki against automated account creation, please solve the following captcha:",
+ 	"turnstile-createaccount-fail": "It seems you haven't solved the CAPTCHA.",
+ 	"turnstile-create": "To protect the wiki against automated page creation, please solve the following captcha:",
++	"turnstile-load-error": "The CAPTCHA could not be loaded. Check your connection and any content blockers, then try again.",
+ 	"turnstile-help": "Please solve a Turnstile challenge and return the response value as captchaWord."
+ }
+diff --git a/extensions/ConfirmEdit/Turnstile/i18n/qqq.json b/extensions/ConfirmEdit/Turnstile/i18n/qqq.json
+index 1ed8bfc1..6663bea9 100644
+--- a/extensions/ConfirmEdit/Turnstile/i18n/qqq.json
++++ b/extensions/ConfirmEdit/Turnstile/i18n/qqq.json
+@@ -10,5 +10,6 @@
+ 	"turnstile-createaccount": "Message above the CAPTCHA for createaccount (user creates a new account) action.\n{{related|ConfirmEdit-createaccount}}",
+ 	"turnstile-createaccount-fail": "Error message, when the CAPTCHA isn't solved correctly.\n{{related|ConfirmEdit-createaccount-fail}}",
+ 	"turnstile-create": "Message above the CAPTCHA for create (user creates a new page) action.\n{{related|ConfirmEdit-create}}",
++	"turnstile-load-error": "Error message shown in place of the CAPTCHA when the Turnstile script could not be loaded.",
+ 	"turnstile-help": "Explanation of how to solve the CAPTCHA for API clients."
+ }
+diff --git a/extensions/ConfirmEdit/includes/Hooks/Handlers/RLRegisterModulesHandler.php b/extensions/ConfirmEdit/includes/Hooks/Handlers/RLRegisterModulesHandler.php
+index 56e8bba1..976f5d46 100644
+--- a/extensions/ConfirmEdit/includes/Hooks/Handlers/RLRegisterModulesHandler.php
++++ b/extensions/ConfirmEdit/includes/Hooks/Handlers/RLRegisterModulesHandler.php
+@@ -61,6 +61,13 @@ class RLRegisterModulesHandler implements ResourceLoaderRegisterModulesHook {
+ 			$captchaModuleMessages[] = 'fancycaptcha-imgcaptcha-ph';
+ 		}
+ 
++		if (
++			in_array( 'Turnstile', $loadedCaptchas, true ) &&
++			$this->extensionRegistry->isLoaded( 'Turnstile' )
++		) {
++			$captchaModuleMessages[] = 'turnstile-load-error';
++		}
++
+ 		if ( in_array( 'HCaptcha', $loadedCaptchas, true ) ) {
+ 			$captchaModuleMessages[] = 'hcaptcha-force-show-captcha-edit';
+ 		}
+diff --git a/extensions/ConfirmEdit/includes/Turnstile/Hooks.php b/extensions/ConfirmEdit/includes/Turnstile/Hooks.php
+index 2f575a7c..61737235 100644
+--- a/extensions/ConfirmEdit/includes/Turnstile/Hooks.php
++++ b/extensions/ConfirmEdit/includes/Turnstile/Hooks.php
+@@ -16,7 +16,7 @@ class Hooks implements ResourceLoaderGetConfigVarsHook {
+ 	 * @param Config $config
+ 	 */
+ 	public function onResourceLoaderGetConfigVars( array &$vars, $skin, Config $config ): void {
+-		if ( $config->get( 'CaptchaClass' ) === Turnstile::class ) {
++		if ( in_array( $config->get( 'CaptchaClass' ), [ 'Turnstile', Turnstile::class ], true ) ) {
+ 			$vars['wgConfirmEditConfig'] = [
+ 				'turnstileSiteKey' => $config->get( 'TurnstileSiteKey' ),
+ 				'turnstileScriptURL' => 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+diff --git a/extensions/ConfirmEdit/includes/Turnstile/Turnstile.php b/extensions/ConfirmEdit/includes/Turnstile/Turnstile.php
+index 0bc093d0..4decd737 100644
+--- a/extensions/ConfirmEdit/includes/Turnstile/Turnstile.php
++++ b/extensions/ConfirmEdit/includes/Turnstile/Turnstile.php
+@@ -16,6 +16,7 @@ use MediaWiki\Language\RawMessage;
+ use MediaWiki\MediaWikiServices;
+ use MediaWiki\Message\Message;
+ use MediaWiki\Output\OutputPage;
++use MediaWiki\Request\ContentSecurityPolicy;
+ use MediaWiki\Request\WebRequest;
+ use MediaWiki\Status\Status;
+ use MediaWiki\User\UserIdentity;
+@@ -66,6 +67,13 @@ class Turnstile extends SimpleCaptcha {
+ 		return [ 'https://challenges.cloudflare.com/turnstile/v0/api.js' ];
+ 	}
+ 
++	/** @inheritDoc */
++	public static function addCSPSources( ContentSecurityPolicy $csp ) {
++		parent::addCSPSources( $csp );
++		// The widget is an iframe, and frame-src falls back to default-src
++		$csp->addDefaultSrc( 'https://challenges.cloudflare.com' );
++	}
++
+ 	/**
+ 	 * @param Status|array|string $info
+ 	 */
+@@ -196,7 +204,7 @@ class Turnstile extends SimpleCaptcha {
+ 
+ 	/** @inheritDoc */
+ 	public function getApiParams(): array {
+-		return [ 'cf-turnstile-response' ];
++		return [ 'cf-turnstile-response', 'captchaword' ];
+ 	}
+ 
+ 	/** @inheritDoc */
+diff --git a/extensions/ConfirmEdit/resources/libs/ext.confirmEdit.CaptchaWidget.js b/extensions/ConfirmEdit/resources/libs/ext.confirmEdit.CaptchaWidget.js
+index 74a92bb0..1a822a35 100644
+--- a/extensions/ConfirmEdit/resources/libs/ext.confirmEdit.CaptchaWidget.js
++++ b/extensions/ConfirmEdit/resources/libs/ext.confirmEdit.CaptchaWidget.js
+@@ -36,7 +36,7 @@ mw.libs.confirmEdit = mw.libs.confirmEdit || {};
+  * @class
+  *
+  * This class is used to render a CAPTCHA and get the CAPTCHA data for use in an API request.
+- * It supports hCaptcha, FancyCaptcha, and question-based CAPTCHAs.
++ * It supports hCaptcha, Turnstile, FancyCaptcha, and question-based CAPTCHAs.
+  *
+  * @alias CaptchaWidget
+  * @constructor
+@@ -88,6 +88,12 @@ mw.libs.confirmEdit.CaptchaWidget = function MwCaptchaWidget( config ) {
+ 	this.hCaptchaForceShowCaptcha = mw.config.get( 'wgConfirmEditForceShowCaptcha' ) || false;
+ 	this.hCaptchaShowResubmitMessage = false;
+ 
++	// Turnstile config (unused if not using Turnstile)
++	this.turnstileWidgetId = null;
++	this.turnstileToken = null;
++	this.turnstileTokenExpired = false;
++	this.cancelTurnstile = () => {};
++
+ 	// Question based CAPTCHA config (unused if not question based)
+ 	this.captchaQuestion = '';
+ 	this.captchaQuestionMime = '';
+@@ -152,6 +158,8 @@ mw.libs.confirmEdit.CaptchaWidget.prototype.renderCaptcha = function () {
+ 			return this.renderQuestionCaptcha( $captchaContainer );
+ 		case 'fancycaptcha':
+ 			return this.renderFancyCaptcha( $captchaContainer );
++		case 'turnstile':
++			return this.renderTurnstile( $captchaContainer );
+ 	}
+ 
+ 	return Promise.reject( 'CAPTCHA not supported' );
+@@ -215,6 +223,59 @@ mw.libs.confirmEdit.CaptchaWidget.prototype.renderHCaptcha = function ( $captcha
+ 	} );
+ };
+ 
++/**
++ * Renders the Turnstile widget. Only for use by {@link self.renderCaptcha}.
++ *
++ * @private
++ * @param {jQuery} $captchaContainer
++ * @return {Promise}
++ */
++mw.libs.confirmEdit.CaptchaWidget.prototype.renderTurnstile = function ( $captchaContainer ) {
++	const config = mw.config.get( 'wgConfirmEditConfig' );
++	const scriptUrl = new URL( config.turnstileScriptURL );
++	scriptUrl.searchParams.set( 'render', 'explicit' );
++
++	return Promise.resolve(
++		window.turnstile || mw.loader.getScript( scriptUrl.toString() )
++	).catch( () => {
++		throw new Error( mw.msg( 'turnstile-load-error' ) );
++	} ).then( () => {
++		this.cancelTurnstile();
++		if ( this.turnstileWidgetId ) {
++			window.turnstile.remove( this.turnstileWidgetId );
++		}
++
++		this.turnstileTokenExpired = false;
++		this.turnstileToken = new Promise( ( resolve, reject ) => {
++			this.cancelTurnstile = reject;
++			this.turnstileWidgetId = window.turnstile.render( $captchaContainer[ 0 ], {
++				sitekey: config.turnstileSiteKey,
++				callback: resolve,
++				'expired-callback': () => {
++					this.turnstileTokenExpired = true;
++				}
++			} );
++		} );
++		// Cancelling is only an error to those waiting for the token
++		this.turnstileToken.catch( () => {} );
++		this.captchaRendered = true;
++	} );
++};
++
++/**
++ * Waits for the user to pass Turnstile, asking for a new token if the last one expired.
++ *
++ * @private
++ * @return {Promise<string>}
++ */
++mw.libs.confirmEdit.CaptchaWidget.prototype.getTurnstileToken = async function () {
++	if ( this.turnstileTokenExpired ) {
++		await this.renderCaptcha();
++	}
++
++	return this.turnstileToken;
++};
++
+ /**
+  * If the type of CAPTCHA uses an input field for an answer, this method returns a reference
+  * to the {@link HTMLDivElement} for the Codex input field (which will be a `div` that contains
+@@ -391,6 +452,11 @@ mw.libs.confirmEdit.CaptchaWidget.prototype.getCaptchaDataForSubmission = functi
+ 		case 'fancycaptcha':
+ 			this.captchaWord = $( '.mw-confirmEdit-captchaInputField', this.config.container ).val();
+ 			return Promise.resolve( captchaDataResolver() );
++		case 'turnstile':
++			return this.getTurnstileToken().then( ( token ) => {
++				this.captchaWord = token;
++				return captchaDataResolver();
++			} );
+ 	}
+ 
+ 	return Promise.reject( 'CAPTCHA not supported' );
+@@ -520,6 +586,17 @@ mw.libs.confirmEdit.CaptchaWidget.prototype.updateForFailure = function ( captch
+ 		needsRerender = true;
+ 	}
+ 
++	if ( this.config.type === 'turnstile' ) {
++		needsRerender = true;
++
++		// Turnstile usually passes without the user doing anything, so the
++		// first failure only means that no token had been requested yet
++		if ( !this.captchaRendered && !this.alreadyRecommendedResubmit ) {
++			this.alreadyRecommendedResubmit = true;
++			return Promise.resolve( true );
++		}
++	}
++
+ 	if ( this.config.type === 'fancycaptcha' ) {
+ 		this.captchaImageUrl = captchaData.url;
+ 		this.captchaId = captchaData.id;
+diff --git a/extensions/ConfirmEdit/resources/ve-confirmedit-turnstile/ve.init.mw.TurnstileSaveErrorHandler.js b/extensions/ConfirmEdit/resources/ve-confirmedit-turnstile/ve.init.mw.TurnstileSaveErrorHandler.js
+deleted file mode 100644
+index f35f3883..00000000
+--- a/extensions/ConfirmEdit/resources/ve-confirmedit-turnstile/ve.init.mw.TurnstileSaveErrorHandler.js
++++ /dev/null
+@@ -1,70 +0,0 @@
+-mw.loader.using( 'ext.visualEditor.targetLoader' ).then( () => {
+-	mw.libs.ve.targetLoader.addPlugin( () => {
+-
+-		ve.init.mw.TurnstileSaveErrorHandler = function () {};
+-
+-		OO.inheritClass( ve.init.mw.TurnstileSaveErrorHandler, ve.init.mw.SaveErrorHandler );
+-
+-		ve.init.mw.TurnstileSaveErrorHandler.static.name = 'confirmEditTurnstile';
+-
+-		ve.init.mw.TurnstileSaveErrorHandler.static.getReadyPromise = function () {
+-			if ( !this.readyPromise ) {
+-				const deferred = $.Deferred();
+-				const config = mw.config.get( 'wgConfirmEditConfig' );
+-				const scriptURL = new URL( config.turnstileScriptURL, location.href );
+-				const onLoadFn = 'onTurnstileLoadCallback' + Date.now();
+-				scriptURL.searchParams.set( 'onload', onLoadFn );
+-				scriptURL.searchParams.set( 'render', 'explicit' );
+-
+-				this.readyPromise = deferred.promise();
+-				window[ onLoadFn ] = deferred.resolve;
+-				mw.loader.load( scriptURL.toString() );
+-			}
+-
+-			return this.readyPromise;
+-		};
+-
+-		ve.init.mw.TurnstileSaveErrorHandler.static.matchFunction = function ( data ) {
+-			const captchaData = ve.getProp( data, 'visualeditoredit', 'edit', 'captcha' );
+-
+-			return !!( captchaData && captchaData.type === 'turnstile' );
+-		};
+-
+-		ve.init.mw.TurnstileSaveErrorHandler.static.process = function ( data, target ) {
+-			const self = this,
+-				config = mw.config.get( 'wgConfirmEditConfig' ),
+-				siteKey = config.turnstileSiteKey,
+-				$container = $( '<div>' );
+-
+-			// Register extra fields
+-			target.saveFields.wpCaptchaWord = function () {
+-				// eslint-disable-next-line no-jquery/no-global-selector
+-				return $( 'input[ name="cf-turnstile-response" ]' ).val();
+-			};
+-
+-			this.getReadyPromise()
+-				.then( () => {
+-					if ( self.widgetId ) {
+-						window.turnstile.reset( self.widgetId );
+-					} else {
+-						target.saveDialog.showMessage( 'api-save-error', $container, { wrap: false } );
+-						self.widgetId = window.turnstile.render( $container[ 0 ], {
+-							sitekey: siteKey,
+-							callback: function () {
+-								target.saveDialog.executeAction( 'save' );
+-							},
+-							'expired-callback': function () {},
+-							'error-callback': function () {}
+-						} );
+-
+-						target.saveDialog.updateSize();
+-					}
+-
+-					target.emit( 'saveErrorCaptcha' );
+-				} );
+-		};
+-
+-		ve.init.mw.saveErrorHandlerFactory.register( ve.init.mw.TurnstileSaveErrorHandler );
+-
+-	} );
+-} );
+diff --git a/extensions/ConfirmEdit/resources/ve-confirmedit/ve.init.mw.CaptchaSaveErrorHandler.js b/extensions/ConfirmEdit/resources/ve-confirmedit/ve.init.mw.CaptchaSaveErrorHandler.js
+index 4bdb052f..27f7b50e 100644
+--- a/extensions/ConfirmEdit/resources/ve-confirmedit/ve.init.mw.CaptchaSaveErrorHandler.js
++++ b/extensions/ConfirmEdit/resources/ve-confirmedit/ve.init.mw.CaptchaSaveErrorHandler.js
+@@ -1,5 +1,5 @@
+ /**
+- * Handler for CAPTCHA save failures for FancyCaptcha, QuestyCaptcha, and SimpleCaptcha.
++ * Handler for CAPTCHA save failures for FancyCaptcha, QuestyCaptcha, SimpleCaptcha, and Turnstile.
+  * Handling for other CAPTCHA types are in other modules.
+  *
+  * Captcha "errors" are not usually errors. We simply just don't always know about them ahead
+@@ -20,13 +20,22 @@ module.exports = () => {
+ 	 */
+ 	ve.init.mw.CaptchaSaveErrorHandler.static.captchaWidget = null;
+ 
++	/**
++	 * Whether "Save changes" has already been pressed for the user since the save dialog
++	 * was opened. Used to avoid resubmitting indefinitely.
++	 *
++	 * @type {boolean}
++	 */
++	ve.init.mw.CaptchaSaveErrorHandler.static.hasAlreadyAutomaticallyResubmitted = false;
++
+ 	ve.init.mw.CaptchaSaveErrorHandler.static.matchFunction = function ( data ) {
+ 		const captchaData = ve.getProp( data, 'visualeditoredit', 'edit', 'captcha' );
+ 
+ 		return !!( captchaData && (
+ 			captchaData.url ||
+ 			captchaData.type === 'simple' ||
+-			captchaData.type === 'question'
++			captchaData.type === 'question' ||
++			captchaData.type === 'turnstile'
+ 		) );
+ 	};
+ 
+@@ -43,13 +52,13 @@ module.exports = () => {
+ 			container: $captchaContainer[ 0 ], interfaceName: 'visualeditor'
+ 		} );
+ 		this.captchaWidget.updateForCaptchaFailure( ve.getProp( data, 'visualeditoredit', 'edit', 'captcha' ) ).then(
+-			() => this.captchaWidget.renderCaptcha().then( () => {
++			( shouldResubmit ) => this.captchaWidget.renderCaptcha().then( () => {
+ 				ve.targetLinksToNewWindow( $captchaContainer[ 0 ] );
+ 				target.saveDialog.updateSize();
+ 
+ 				const captchaInputField = this.captchaWidget.getInputField();
+ 
+-				OO.ui.Element.static.scrollIntoView( captchaInputField );
++				OO.ui.Element.static.scrollIntoView( captchaInputField || $captchaContainer[ 0 ] );
+ 
+ 				// Save when pressing 'Enter' in captcha field as it is single line.
+ 				const $captchaInputElement = $( captchaInputField ).find( 'input' );
+@@ -65,10 +74,23 @@ module.exports = () => {
+ 
+ 				// Emit event for tracking. TODO: This is a bad design
+ 				target.emit( 'saveErrorCaptcha' );
++
++				if ( shouldResubmit && !this.hasAlreadyAutomaticallyResubmitted ) {
++					this.hasAlreadyAutomaticallyResubmitted = true;
++					// Save once the CAPTCHA is solved, as the dialog can't be used during a save
++					this.captchaWidget.getCaptchaDataForSubmission().then( () => {
++						if ( !target.saveDialog.isPending() ) {
++							target.saveDialog.executeAction( 'save' );
++						}
++					}, () => {} );
++				}
+ 			} )
+ 		).catch( ( error ) => {
+ 			$captchaContainer.append( $( '<span>' ).text( error ) );
+ 			OO.ui.Element.static.scrollIntoView( $captchaContainer[ 0 ] );
++			// Let the user try again
++			this.captchaWidget = null;
++			target.saveDialog.popPending();
+ 		} );
+ 	};
+ 
+@@ -100,7 +122,11 @@ module.exports = () => {
+ 				return;
+ 			}
+ 			target.on( 'saveWorkflowEnd', () => {
++				if ( this.captchaWidget ) {
++					this.captchaWidget.cancelTurnstile();
++				}
+ 				this.captchaWidget = null;
++				this.hasAlreadyAutomaticallyResubmitted = false;
+ 			} );
+ 			target.getSaveOptionsProcess().next( () => this.onSaveOptionsProcess( target ) );
+ 		} );

@@ -583,6 +583,7 @@ wfLoadExtensions([
     "CommonsMetadata",
     "ConfirmEdit",
     "ConfirmEdit/QuestyCaptcha",
+    "ConfirmEdit/Turnstile",
     "Details",
     "Disambiguator",
     "DiscussionTools",
@@ -776,6 +777,15 @@ $wgCaptchaClass = "QuestyCaptcha";
 $wgCaptchaTriggers["edit"] = true;
 $wgCaptchaTriggers["create"] = true;
 $wgCaptchaTriggers["sendemail"] = true;
+// Sign-up falls back to QuestyCaptcha when the Turnstile keys are not set
+if (getenv("TURNSTILE_SITEKEY") && getenv("TURNSTILE_SECRETKEY")) {
+    $wgTurnstileSiteKey = getenv("TURNSTILE_SITEKEY");
+    $wgTurnstileSecretKey = getenv("TURNSTILE_SECRETKEY");
+    $wgCaptchaTriggers["createaccount"] = [
+        "trigger" => true,
+        "class" => "Turnstile",
+    ];
+}
 // Questy Catpcha
 $wgCaptchaQuestions = [
     "What the name of site?" => [
