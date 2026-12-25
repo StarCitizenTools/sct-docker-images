@@ -3,7 +3,7 @@ ConfirmEdit: treat a missing QuestyCaptcha answer as wrong
 A request with a captcha ID but no answer passes null to trim(), which throws
 a TypeError. The editor then gets a server error instead of a new captcha.
 
-Upstream: not submitted yet.
+Upstream: https://gerrit.wikimedia.org/r/c/mediawiki/extensions/ConfirmEdit/+/1399398
 Drop:     when a ConfirmEdit release has this fix.
 
 diff --git a/extensions/ConfirmEdit/includes/QuestyCaptcha/QuestyCaptcha.php b/extensions/ConfirmEdit/includes/QuestyCaptcha/QuestyCaptcha.php
