@@ -1,0 +1,29 @@
+ConfirmEdit: treat a missing QuestyCaptcha answer as wrong
+
+A request with a captcha ID but no answer passes null to trim(), which throws
+a TypeError. The editor then gets a server error instead of a new captcha.
+
+Upstream: https://gerrit.wikimedia.org/r/c/mediawiki/extensions/ConfirmEdit/+/1399398
+Drop:     when a ConfirmEdit release has this fix.
+
+diff --git a/extensions/ConfirmEdit/includes/QuestyCaptcha/QuestyCaptcha.php b/extensions/ConfirmEdit/includes/QuestyCaptcha/QuestyCaptcha.php
+index da77fbf..d5a5875 100644
+--- a/extensions/ConfirmEdit/includes/QuestyCaptcha/QuestyCaptcha.php
++++ b/extensions/ConfirmEdit/includes/QuestyCaptcha/QuestyCaptcha.php
+@@ -30,11 +30,15 @@ class QuestyCaptcha extends SimpleCaptcha {
+ 	 *
+ 	 * @note Trimming done as per T368112
+ 	 *
+-	 * @param string $answer
++	 * @param string|null $answer
+ 	 * @param array $info
+ 	 * @return bool
+ 	 */
+ 	protected function keyMatch( $answer, $info ) {
++		if ( $answer === null ) {
++			return false;
++		}
++
+ 		if ( is_array( $info['answer'] ) ) {
+ 			return in_array( strtolower( trim( $answer ) ), array_map( 'strtolower', $info['answer'] ) );
+ 		} else {
