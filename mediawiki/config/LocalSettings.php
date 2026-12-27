@@ -664,6 +664,11 @@ $wgApiuntoSources = [
         "timeout" => 30,
         "cacheDuration" => 86400,
     ],
+    // Titles and channels of videos, for Module:CiteWeb/YouTube
+    "YouTube" => [
+        "baseUrl" => "https://www.youtube.com/",
+        "timeout" => 10,
+    ],
 ];
 
 /**
