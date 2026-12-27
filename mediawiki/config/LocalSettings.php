@@ -664,13 +664,8 @@ $wgApiuntoSources = [
         "timeout" => 30,
         "cacheDuration" => 86400,
     ],
-    // Titles and channels of videos, for Module:CiteWeb/YouTube
+    // Titles, channels and publication dates of videos, for Module:CiteWeb/YouTube
     "YouTube" => [
-        "baseUrl" => "https://www.youtube.com/",
-        "timeout" => 10,
-    ],
-    // Also has publication dates; the module falls back to YouTube when it fails
-    "YouTubeData" => [
         "baseUrl" => "https://youtube.googleapis.com/youtube/v3/",
         "token" => getenv("YOUTUBE_APIKEY"),
         "tokenHeader" => "X-Goog-Api-Key",
