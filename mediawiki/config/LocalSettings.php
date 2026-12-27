@@ -669,6 +669,13 @@ $wgApiuntoSources = [
         "baseUrl" => "https://www.youtube.com/",
         "timeout" => 10,
     ],
+    // Also has publication dates; the module falls back to YouTube when it fails
+    "YouTubeData" => [
+        "baseUrl" => "https://youtube.googleapis.com/youtube/v3/",
+        "token" => getenv("YOUTUBE_APIKEY"),
+        "tokenHeader" => "X-Goog-Api-Key",
+        "timeout" => 10,
+    ],
 ];
 
 /**
