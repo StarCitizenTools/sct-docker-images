@@ -1466,75 +1466,8 @@ $wgHooks["SkinAddFooterLinks"][] = function ($sk, $key, &$footerlinks) {
     );
 };
 
-/** @see https://www.mediawiki.org/wiki/Manual:Hooks/ThumbnailBeforeProduceHTML */
-$sctHasSetImageEager = false;
-$wgHooks["ThumbnailBeforeProduceHTML"][] = function (
-    $thumbnail,
-    &$attribs,
-    &$linkAttribs,
-) {
-    /**
-     * Eager load the first image on the page
-     * Currently we don't have a reliable way to set which image,
-     * so we will just grab the first image with 400px as width,
-     * since it is used by infoboxes usually.
-     */
-    global $sctHasSetImageEager;
-    if ($sctHasSetImageEager === false) {
-        /**
-         * Check if the image is a LCP image
-         * 1. Make sure that the image has the mw-file-description class
-         * 2. Make sure that the image has 400px image width (i.e. infobox image)
-         */
-        $isLCPImage =
-            strpos($linkAttribs["class"] ?? "", "mw-file-description") !==
-                false && $attribs["width"] === 400;
-        if ($isLCPImage) {
-            unset($attribs["loading"]);
-            $sctHasSetImageEager = true;
-        }
-    }
-    return true;
-};
-
-/** @see https://www.mediawiki.org/wiki/Manual:$wgNoFollowLinks */
-$wgHooks["HtmlPageLinkRendererEnd"][] = function (
-    $linkRenderer,
-    $target,
-    $isKnown,
-    &$text,
-    &$attribs,
-    &$ret,
-) {
-    // Append rel="nofollow" to red links to avoid unnecessary crawler traffic
-    if (!$isKnown && preg_match("/\bnew\b/S", $attribs["class"] ?? "")) {
-        $attribs["rel"] = "nofollow";
-    }
-    return true;
-};
-
-// Parsoid builds its own image and link HTML without running the two hooks
-// above, so make the same changes to its output.
-$wgHooks["OutputTransformFirstStage"][] = function ($parserOutput) {
-    $content = $parserOutput->getContentHolder();
-    $body = $content->isParsoidContent() ? $content->getAsDom() : null;
-    if (!$body) {
-        return;
-    }
-    $lcpImage = \Wikimedia\Parsoid\Utils\DOMCompat::querySelector(
-        $body,
-        'a.mw-file-description img[width="400"]',
-    );
-    $lcpImage?->removeAttribute("loading");
-
-    $redLinks = \Wikimedia\Parsoid\Utils\DOMCompat::querySelectorAll(
-        $body,
-        'a.new[rel~="mw:WikiLink"]',
-    );
-    foreach ($redLinks as $link) {
-        $link->setAttribute("rel", $link->getAttribute("rel") . " nofollow");
-    }
-};
+require_once __DIR__ . "/settings/PageImageLoading.php";
+require_once __DIR__ . "/settings/RedLinkNofollow.php";
 
 /**
  * Strengthen Content Security Policy implementation in MW
