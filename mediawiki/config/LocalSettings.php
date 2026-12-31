@@ -956,8 +956,8 @@ $wgParsoidSettings = [
     "useSelser" => true,
     "linting" => true,
 ];
-// Render pages and links updates with the legacy parser; Parsoid is the core
-// default, but TabberNeue doesn't render correctly under it yet (T432547).
+// Render articles and links updates with the legacy parser; Parsoid is the core
+// default, but its links updates leave out some image and external links.
 // Parsoid still serves VisualEditor, DiscussionTools and Linter.
 $wgUseParsoidParser = false;
 // Keep Parsoid output (talk pages, ?useparsoid=1) in its own parser cache, as
@@ -969,7 +969,6 @@ $wgSplitParsoidParserCache = true;
  *
  * @see https://github.com/wikimedia/mediawiki-extensions-ParserMigration
  */
-// Temporary disable until we fixed TabberNeue display in Module:Entity (T432547)
 $wgParserMigrationEnableParsoidArticlePages = false;
 $wgParserMigrationEnableReportVisualBug = false;
 $wgParserMigrationEnableReportVisualBugOnlyLoggedIn = false;
@@ -1467,52 +1466,8 @@ $wgHooks["SkinAddFooterLinks"][] = function ($sk, $key, &$footerlinks) {
     );
 };
 
-/** @see https://www.mediawiki.org/wiki/Manual:Hooks/ThumbnailBeforeProduceHTML */
-$sctHasSetImageEager = false;
-$wgHooks["ThumbnailBeforeProduceHTML"][] = function (
-    $thumbnail,
-    &$attribs,
-    &$linkAttribs,
-) {
-    /**
-     * Eager load the first image on the page
-     * Currently we don't have a reliable way to set which image,
-     * so we will just grab the first image with 400px as width,
-     * since it is used by infoboxes usually.
-     */
-    global $sctHasSetImageEager;
-    if ($sctHasSetImageEager === false) {
-        /**
-         * Check if the image is a LCP image
-         * 1. Make sure that the image has the mw-file-description class
-         * 2. Make sure that the image has 400px image width (i.e. infobox image)
-         */
-        $isLCPImage =
-            strpos($linkAttribs["class"] ?? "", "mw-file-description") !==
-                false && $attribs["width"] === 400;
-        if ($isLCPImage) {
-            unset($attribs["loading"]);
-            $sctHasSetImageEager = true;
-        }
-    }
-    return true;
-};
-
-/** @see https://www.mediawiki.org/wiki/Manual:$wgNoFollowLinks */
-$wgHooks["HtmlPageLinkRendererEnd"][] = function (
-    $linkRenderer,
-    $target,
-    $isKnown,
-    &$text,
-    &$attribs,
-    &$ret,
-) {
-    // Append rel="nofollow" to red links to avoid unnecessary crawler traffic
-    if (!$isKnown && preg_match("/\bnew\b/S", $attribs["class"] ?? "")) {
-        $attribs["rel"] = "nofollow";
-    }
-    return true;
-};
+require_once __DIR__ . "/settings/PageImageLoading.php";
+require_once __DIR__ . "/settings/RedLinkNofollow.php";
 
 /**
  * Strengthen Content Security Policy implementation in MW
