@@ -956,8 +956,8 @@ $wgParsoidSettings = [
     "useSelser" => true,
     "linting" => true,
 ];
-// Render pages and links updates with the legacy parser; Parsoid is the core
-// default, but TabberNeue doesn't render correctly under it yet (T432547).
+// Render articles and links updates with the legacy parser; Parsoid is the core
+// default, but its links updates leave out some image and external links.
 // Parsoid still serves VisualEditor, DiscussionTools and Linter.
 $wgUseParsoidParser = false;
 // Keep Parsoid output (talk pages, ?useparsoid=1) in its own parser cache, as
@@ -969,7 +969,6 @@ $wgSplitParsoidParserCache = true;
  *
  * @see https://github.com/wikimedia/mediawiki-extensions-ParserMigration
  */
-// Temporary disable until we fixed TabberNeue display in Module:Entity (T432547)
 $wgParserMigrationEnableParsoidArticlePages = false;
 $wgParserMigrationEnableReportVisualBug = false;
 $wgParserMigrationEnableReportVisualBugOnlyLoggedIn = false;
@@ -1512,6 +1511,29 @@ $wgHooks["HtmlPageLinkRendererEnd"][] = function (
         $attribs["rel"] = "nofollow";
     }
     return true;
+};
+
+// Parsoid builds its own image and link HTML without running the two hooks
+// above, so make the same changes to its output.
+$wgHooks["OutputTransformFirstStage"][] = function ($parserOutput) {
+    $content = $parserOutput->getContentHolder();
+    $body = $content->isParsoidContent() ? $content->getAsDom() : null;
+    if (!$body) {
+        return;
+    }
+    $lcpImage = \Wikimedia\Parsoid\Utils\DOMCompat::querySelector(
+        $body,
+        'a.mw-file-description img[width="400"]',
+    );
+    $lcpImage?->removeAttribute("loading");
+
+    $redLinks = \Wikimedia\Parsoid\Utils\DOMCompat::querySelectorAll(
+        $body,
+        'a.new[rel~="mw:WikiLink"]',
+    );
+    foreach ($redLinks as $link) {
+        $link->setAttribute("rel", $link->getAttribute("rel") . " nofollow");
+    }
 };
 
 /**
