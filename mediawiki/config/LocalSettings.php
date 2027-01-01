@@ -330,6 +330,10 @@ $wgJobBackoffThrottling["htmlCacheUpdate"] = 50;
  * On timeout or queue overflow, fastStale serves the previous (now
  * invalidated) parser-cache copy rather than 503-ing.
  *
+ * HtmlRestApi does the same for pages parsed by core's REST API, VisualEditor
+ * and AGGrid. It has no stale fallback: on timeout or overflow, the request
+ * fails. Waiting requests hold an FPM worker each, so keep maxqueue small.
+ *
  * @see https://www.mediawiki.org/wiki/PoolCounter
  * @see https://www.mediawiki.org/wiki/Manual:$wgPoolCounterConf
  */
@@ -340,6 +344,18 @@ $wgPoolCounterConf = [
         "workers" => 1,
         "maxqueue" => 8,
         "fastStale" => true,
+        "servers" => [
+            "valkey" => "valkey-service.default.svc.cluster.local:6379",
+        ],
+        "redisConfig" => [
+            "persistent" => true,
+        ],
+    ],
+    "HtmlRestApi" => [
+        "class" => "PoolCounterRedis",
+        "timeout" => 20,
+        "workers" => 1,
+        "maxqueue" => 8,
         "servers" => [
             "valkey" => "valkey-service.default.svc.cluster.local:6379",
         ],
