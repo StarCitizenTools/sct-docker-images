@@ -199,8 +199,9 @@ $wgEnableSidebarCache = true;
 $wgUseLocalMessageCache = true;
 $wgGitInfoCacheDirectory = "$IP/cache/gitinfo";
 
-// Extend parser cache to 3 days
-$wgParserCacheExpireTime = 259200;
+// Also sets how long Cloudflare keeps a page (see $wgCdnMaxAge). The two add up, so
+// a page can be up to twice this old.
+$wgParserCacheExpireTime = 86400;
 
 // Extend search suggestions response cache to 1 days
 // This allows the CDN to cache the search suggestions response
